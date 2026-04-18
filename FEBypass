@@ -1,0 +1,105 @@
+local player = game.Players.LocalPlayer
+local UserInputService = game:GetService("UserInputService")
+
+local gui = Instance.new("ScreenGui")
+gui.Parent = player:WaitForChild("PlayerGui")
+gui.Name = "CheatGUI"
+gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+local mainFrame = Instance.new("Frame")
+mainFrame.Parent = gui
+mainFrame.Size = UDim2.new(0, 200, 0, 120)
+mainFrame.Position = UDim2.new(0.5, -100, 0.5, -60)
+mainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 35)
+mainFrame.BackgroundTransparency = 0
+mainFrame.BorderSizePixel = 1
+mainFrame.BorderColor3 = Color3.fromRGB(60, 60, 70)
+mainFrame.Active = true
+mainFrame.Draggable = true
+
+local titleBar = Instance.new("Frame")
+titleBar.Parent = mainFrame
+titleBar.Size = UDim2.new(1, 0, 0, 28)
+titleBar.Position = UDim2.new(0, 0, 0, 0)
+titleBar.BackgroundColor3 = Color3.fromRGB(45, 45, 50)
+titleBar.BackgroundTransparency = 0
+titleBar.BorderSizePixel = 0
+
+local titleText = Instance.new("TextLabel")
+titleText.Parent = titleBar
+titleText.Size = UDim2.new(1, -30, 1, 0)
+titleText.Position = UDim2.new(0, 8, 0, 0)
+titleText.BackgroundTransparency = 1
+titleText.Text = "RC7: FE Bypass"
+titleText.TextColor3 = Color3.fromRGB(255, 255, 255)
+titleText.TextSize = 12
+titleText.Font = Enum.Font.SourceSansBold
+titleText.TextXAlignment = Enum.TextXAlignment.Left
+titleText.TextYAlignment = Enum.TextYAlignment.Center
+
+local closeBtn = Instance.new("TextButton")
+closeBtn.Parent = titleBar
+closeBtn.Size = UDim2.new(0, 26, 1, -4)
+closeBtn.Position = UDim2.new(1, -28, 0, 2)
+closeBtn.BackgroundColor3 = Color3.fromRGB(200, 60, 50)
+closeBtn.BackgroundTransparency = 0
+closeBtn.BorderSizePixel = 1
+closeBtn.BorderColor3 = Color3.fromRGB(160, 40, 35)
+closeBtn.Text = "x"
+closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+closeBtn.TextSize = 12
+closeBtn.Font = Enum.Font.SourceSansBold
+closeBtn.AutoButtonColor = false
+
+closeBtn.MouseEnter:Connect(function()
+    closeBtn.BackgroundColor3 = Color3.fromRGB(220, 70, 60)
+end)
+
+closeBtn.MouseLeave:Connect(function()
+    closeBtn.BackgroundColor3 = Color3.fromRGB(200, 60, 50)
+end)
+
+local actionButton = Instance.new("TextButton")
+actionButton.Parent = mainFrame
+actionButton.Size = UDim2.new(0, 160, 0, 45)
+actionButton.Position = UDim2.new(0.5, -80, 0.5, -22)
+actionButton.BackgroundColor3 = Color3.fromRGB(70, 70, 80)
+actionButton.BackgroundTransparency = 0
+actionButton.BorderSizePixel = 1
+actionButton.BorderColor3 = Color3.fromRGB(100, 100, 110)
+actionButton.Text = "FE BYPASS"
+actionButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+actionButton.TextSize = 16
+actionButton.Font = Enum.Font.SourceSansBold
+actionButton.AutoButtonColor = false
+
+actionButton.MouseEnter:Connect(function()
+    actionButton.BackgroundColor3 = Color3.fromRGB(90, 90, 105)
+    actionButton.BorderColor3 = Color3.fromRGB(120, 120, 135)
+end)
+
+actionButton.MouseLeave:Connect(function()
+    actionButton.BackgroundColor3 = Color3.fromRGB(70, 70, 80)
+    actionButton.BorderColor3 = Color3.fromRGB(100, 100, 110)
+end)
+
+UserInputService.InputBegan:Connect(function(input, processed)
+    if input.KeyCode == Enum.KeyCode.LeftAlt and not processed then
+        mainFrame.Visible = not mainFrame.Visible
+    end
+end)
+
+closeBtn.MouseButton1Click:Connect(function()
+    gui:Destroy()
+end)
+
+actionButton.MouseButton1Click:Connect(function()
+    actionButton.Text = "..."
+    actionButton.BackgroundColor3 = Color3.fromRGB(50, 50, 60)
+    task.wait(0.15)
+    
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/4izikRBX/FEKiller/refs/heads/main/FEBypass"))()
+    
+    actionButton.Text = "FE BYPASS"
+    actionButton.BackgroundColor3 = Color3.fromRGB(70, 70, 80)
+end)
